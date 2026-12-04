@@ -10,7 +10,7 @@
 @php $attn = $alerts + $dataErrors + $failed24; $maxc = max(1, collect($checks)->max('n')); @endphp
 <section class="posture {{ $attn ? 'attn' : '' }}">
  <div class="big">{{ $attn ? $attn.' '.\Illuminate\Support\Str::plural('item',$attn).' need attention' : 'Everything looks normal' }}</div>
- <div class="text-muted mt-1">Counts unread alerts, data errors and failed logins from the last 24 hours.</div>
+ <div class="text-muted mt-1">Counts unread alerts, data errors and failed logins from the last 24 hours..</div>
  @if($attn)<div class="seg" role="img" aria-label="Breakdown of items needing attention">
   <span style="width:{{ $alerts/$attn*100 }}%;background:var(--signal)"></span><span style="width:{{ $dataErrors/$attn*100 }}%;background:var(--info)"></span><span style="width:{{ $failed24/$attn*100 }}%;background:var(--bad)"></span></div>
  <div class="legend"><span><i style="background:var(--signal)"></i>{{ $alerts }} unread alerts</span><span><i style="background:var(--info)"></i>{{ $dataErrors }} data errors</span><span><i style="background:var(--bad)"></i>{{ $failed24 }} failed logins</span></div>@endif
